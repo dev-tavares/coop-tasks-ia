@@ -1,0 +1,10 @@
+# ADR-002 — Stack inicial do Coop Tasks
+
+- **Status:** Aprovada.
+- **Contexto:** O produto será usado principalmente em celulares, precisa de interface responsiva e sincronização entre membros. O repositório ainda não tem aplicação.
+- **Problema:** Escolher uma stack comum, pequena e fácil de compreender por agentes, sem manter um backend próprio antes de haver necessidade.
+- **Alternativas consideradas:** React Native/Expo; aplicação web com React; framework web com servidor próprio.
+- **Decisão proposta:** React + TypeScript + Vite no cliente; Supabase para PostgreSQL, autenticação e Realtime; CSS responsivo. Planejar a aplicação como web responsiva e deixar instalação PWA para uma etapa posterior. Usar npm e scripts explícitos no `package.json`.
+- **Justificativa:** React tem documentação e padrões amplamente conhecidos; Vite oferece uma estrutura de cliente enxuta; Supabase reúne serviços que evitam construir e operar backend próprio no início. A aplicação web funciona em navegadores móveis e pode ganhar instalação PWA depois.
+- **Consequências:** Regras de acesso precisam de políticas RLS revisadas e testadas; segredos privilegiados nunca podem ir ao cliente. O código de domínio permanece organizado em módulos. Realtime será usado para notificar e atualizar clientes, mantendo Postgres como fonte persistente. Custos e limites do serviço precisam ser conferidos antes de publicação e podem mudar. O método de autenticação está registrado no [ADR-003](ADR-003-autenticacao-google.md).
+- **Fontes oficiais consultadas:** [React](https://react.dev/learn), [Vite](https://vite.dev/guide/), [Supabase React quickstart](https://supabase.com/docs/guides/getting-started/quickstarts/reactjs), [Supabase Auth](https://supabase.com/docs/guides/auth/architecture), [Supabase RLS](https://supabase.com/docs/guides/database/postgres/row-level-security), [Supabase Realtime](https://supabase.com/docs/guides/realtime/postgres-changes), [MDN — instalação de PWA](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable).
