@@ -12,7 +12,8 @@
 
 Usar ambiente isolado para cenários que alteram dados. Preservar as contas e tarefas reais. Registrar resultados em [WI-AUTH-001](work-items/WI-AUTH-001.md) e [WI-INTEGRATION-001](work-items/WI-INTEGRATION-001.md).
 
-- [ ] Sair, recarregar, confirmar a tela de entrada, repetir logout sem sessão e entrar novamente.
+- [x] Sair e entrar novamente com Google. O usuário confirmou o fluxo em produção.
+- [ ] Recarregar após sair, confirmar que a tela de entrada permanece e verificar o comportamento do serviço ao repetir o logout sem sessão.
 - [ ] Tentar ler e alterar o perfil alheio. Confirmar que usuários anônimos e membros de outro espaço não acessam tarefas, eventos ou operações privadas.
 - [ ] Testar convite inválido, expirado e reutilizado. Disputar a última vaga com duas contas e confirmar uma única aceitação.
 - [ ] Concluir simultaneamente nos dois dispositivos. Confirmar que a primeira autoria e o instante permanecem.

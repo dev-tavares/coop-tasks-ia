@@ -41,6 +41,13 @@ Gerenciar o ambiente que compartilha tarefas e determinar quais identidades pode
 
 **Cenários:** membro; não membro; ambiente inexistente; associação removida.
 
+### HOUSEHOLD-004 — Identificar integrantes do mesmo espaço
+
+`getMemberNames(client)` chama `household_display_names()` com a sessão atual e entrega nomes de exibição por ID. A tabela de perfis permanece privada. A migração `20261216000100_household_display_names.sql` limita a leitura por `private.is_household_member`, sem parâmetros de identidade ou espaço.
+
+- Testar com dois casais. Cada membro recebe apenas os IDs e nomes do próprio espaço. Uma conta sem espaço recebe zero linhas e uma sessão anônima não pode executar a função.
+- Perfis ausentes não geram linhas. Em erro da RPC, devolver mapa vazio e manter as tarefas utilizáveis.
+
 ## Dependências, estados e erros
 
 Dependências: Authentication para identidade e Shared para Supabase. O Household aceita até duas pessoas; a conta pode participar de um ambiente por vez. Qualquer membro pode criar convite de uso único com validade de sete dias. Estados do convite: emitido, aceito ou expirado. Remoção de membro fica fora do escopo. RLS limita a consulta a membros e funções transacionais aplicam criação e aceitação com proteção contra concorrência. Erros distinguem não autenticado, não autorizado, convite inválido/expirado, ambiente cheio e conta já associada. Aplicar a migração `20261214000100_create_households.sql` antes do uso remoto.

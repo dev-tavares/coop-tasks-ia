@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { useAuth } from '../authentication'
-import { getSupabaseClient } from '../shared'
+import { getSupabaseClient, Icon } from '../shared'
 import { getInitials, getMyProfile, saveMyProfile, type UserProfile } from './service'
 
 export function ProfileScreen() {
@@ -51,15 +51,12 @@ export function ProfileScreen() {
   if (loading) return <section className="profile-card">Carregando perfil…</section>
 
   return (
-    <section className="profile-card" aria-labelledby="profile-title">
+    <section className="profile-card" aria-label="Nome de exibição">
       <div className="profile-heading">
         <div className="avatar" aria-label={profile ? `Iniciais ${getInitials(profile.display_name)}` : 'Novo perfil'}>
-          {profile ? getInitials(profile.display_name) : '✳'}
+          {profile ? getInitials(profile.display_name) : <Icon name="profile" />}
         </div>
-        <div>
-          <h2 id="profile-title">Seu perfil</h2>
-          <p>Como você aparece no espaço compartilhado.</p>
-        </div>
+        <p>Como você aparece no espaço compartilhado.</p>
       </div>
       <form onSubmit={submit}>
         <label htmlFor="display-name">Nome de exibição</label>

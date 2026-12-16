@@ -1,53 +1,67 @@
 import './App.css'
-import { useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { AuthProvider, AuthenticationScreen, useAuth } from './modules/authentication'
-import { ProfileScreen } from './modules/users'
-import { HouseholdScreen, type Household } from './modules/household'
+import { getMyProfile } from './modules/users'
+import { HouseholdScreen, getMyHousehold, getMemberNames, type Household } from './modules/household'
+import { CoupleMascot, getSupabaseClient } from './modules/shared'
 import { TasksScreen } from './modules/tasks'
+import { AppHeader, Settings } from './Settings'
 
-function App() {
+export default function App() {
   return <AuthProvider><AppContent /></AuthProvider>
 }
 
 function AppContent() {
-  const { user, loading, signOut } = useAuth()
-  const [signOutError, setSignOutError] = useState('')
-  const [household, setHousehold] = useState<Household | null>()
-
-  if (loading) return <main className="app-shell loading-state">Carregando sua sessão…</main>
+  const { user, loading } = useAuth()
+  if (loading) return <main className="loading-state">Carregando sua sessão…</main>
   if (!user) return <AuthenticationScreen />
-
-  return (
-    <main className="app-shell">
-      <header className="topbar">
-        <a className="brand" href="/" aria-label="Coop Tasks início">
-          <span className="brand-mark" aria-hidden="true">c</span>
-          <span>coop<span className="brand-light">tasks</span></span>
-        </a>
-        <div className="account-actions">
-          <span className="stage-label">{user.email}</span>
-          <button className="text-button" onClick={async () => {
-            setSignOutError('')
-            try { await signOut() } catch (error) {
-              setSignOutError(error instanceof Error ? error.message : 'Não foi possível sair.')
-            }
-          }}>Sair</button>
-        </div>
-      </header>
-      <section className="welcome" aria-labelledby="welcome-title">
-        <div className="eyebrow"><span /> UM PASSO DE CADA VEZ</div>
-        <h1 id="welcome-title">Olá,<br /><em>vamos dividir o dia.</em></h1>
-        <p>Um passo de cada vez, no ritmo de vocês.</p>
-        {signOutError && <p className="form-message error" role="alert">{signOutError}</p>}
-        <div className="account-cards-grid">
-          <ProfileScreen />
-          <HouseholdScreen onHouseholdChange={setHousehold} />
-        </div>
-        {household && <TasksScreen householdId={household.id} userId={user.id} />}
-      </section>
-      <footer>Feito para dividir o cotidiano<span>✳</span></footer>
-    </main>
-  )
+  return <Workspace key={user.id} userId={user.id} fallback={user.user_metadata.full_name || user.user_metadata.name || ''} />
 }
 
-export default App
+function Workspace({ userId, fallback }: { userId: string; fallback: string }) {
+  const [space, setSpace] = useState<Household | null>()
+  const [names, setNames] = useState<Record<string, string>>({ [userId]: fallback })
+  const [settings, setSettings] = useState(false)
+  const [error, setError] = useState(false)
+  const client = getSupabaseClient()
+
+  const load = useCallback(async () => {
+    setError(false)
+    try {
+      const result = await getMyHousehold(client, userId)
+      setSpace(result)
+      const profiles = result ? await getMemberNames(client) : {}
+      if (!profiles[userId]) {
+        const own = await getMyProfile(client, userId)
+        profiles[userId] = own?.display_name || fallback
+      }
+      setNames(profiles)
+    } catch { setError(true) }
+  }, [client, userId, fallback])
+
+  useEffect(() => {
+    void load()
+    window.addEventListener('focus', load)
+    return () => window.removeEventListener('focus', load)
+  }, [load])
+
+  const joined = useCallback((result: Household | null) => {
+    if (result) {
+      setSpace(result)
+      void load()
+    }
+  }, [load])
+
+  const partner = space?.members.find(member => member.user_id !== userId)
+  return <main className="app-shell">
+    <AppHeader mine={names[userId]} partner={partner && names[partner.user_id]} open={() => setSettings(true)} />
+    {error && <p className="error" role="alert">Falha ao carregar o espaço. <button onClick={load}>Tentar novamente</button></p>}
+    {space ? <TasksScreen key={space.id} householdId={space.id} userId={userId} names={names} />
+      : space === null ? <section className="onboarding">
+        <CoupleMascot completed={0} total={0} percent={0} />
+        <h1>Nosso espaço</h1>
+        <HouseholdScreen onHouseholdChange={joined} />
+      </section> : !error && <p className="loading-state">Carregando seu espaço…</p>}
+    {settings && <Settings hasSpace={Boolean(space)} close={() => { setSettings(false); void load() }} />}
+  </main>
+}

@@ -6,7 +6,7 @@
 |---|---|---|
 | 01 | Documentação e arquitetura | **Concluída:** módulos, requisitos iniciais, limites, itens, ADRs e stack registrados. |
 | 02 | Estrutura inicial | **Concluída:** scaffold React + TypeScript + Vite; shell responsivo; cliente Supabase isolado em Shared; `.env.example`; scripts de desenvolvimento, build, lint e preview. Credenciais reais ficam para a integração. |
-| 03 | Autenticação | **Em validação** — primeiro acesso Google e persistência após recarregar confirmados. Falta validar logout e novo login. |
+| 03 | Autenticação | **Em validação** — primeiro acesso Google, persistência, logout e novo login confirmados. Resta verificar o comportamento com a sessão já encerrada. |
 | 04 | Usuários | **Concluída:** serviço, formulário, testes e tabela `user_profiles` com RLS/grants aplicados. A validação entre duas sessões está na etapa 09. |
 | 05 | Ambiente compartilhado | Convite aceito e espaço com dois membros confirmados. Corridas de aceitação ficam na etapa 09. |
 | 06 | Tarefas | Criação, conclusão, reabertura, exclusão e progresso confirmados pelo casal. Validar edição de data e operações simultâneas. |

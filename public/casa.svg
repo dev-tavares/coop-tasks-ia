@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 540">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f6cb91"/><stop offset=".6" stop-color="#ffeac1"/></linearGradient>
+ <pattern id="tiles" width="14" height="12" patternUnits="userSpaceOnUse" patternTransform="skewX(36)"><path d="M2 0v12" stroke="#b84424" stroke-width="2"/></pattern>
+ <g id="tree"><path fill="currentColor" d="M-4 0Q-49-7-28-90Q-16-170 1-180Q20-174 32-76Q43 0-4 0"/><path d="M0 31V-143M0-27l-19-39M0-57l21-41M0-87l-13-26" stroke="#123e38" stroke-width="4" fill="none"/></g>
+ <path id="bird" d="M0 0q12-3 20 10Q23-4 38-7" stroke="#214e45" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+ <g id="flowers" stroke="#123f36" stroke-width="3"><path d="M0 0l-11-49M-3-12l18-22"/><g fill="#ffcc62" stroke="none"><circle cx="-11" cy="-49" r="7"/><circle cx="15" cy="-34" r="5"/></g></g>
+ <filter id="grain"><feTurbulence baseFrequency=".59" numOctaves="3" stitchTiles="stitch"/></filter>
+</defs>
+<path fill="url(#sky)" d="M0 0h540v540H0z"/>
+<circle fill="#fff6cf" cx="343" cy="148" r="78"/>
+<path fill="#fff3d7" d="M-30 173q30-33 70-22 17-54 77-29 31-47 85 12 43-7 61 29zm405 28q18-29 51-22 18-47 61-21 38-45 80 9v34"/>
+<use href="#bird" x="197" y="78"/><use href="#bird" transform="translate(248 105) scale(.68)"/>
+<path fill="#abbca0" d="M0 262Q70 183 182 243T427 229T565 207V540H0"/>
+<path fill="#6b9b83" d="M0 254q127-18 250 44Q425 196 540 245V540H0"/>
+<path fill="#427e68" d="M0 309Q182 229 409 328L540 279V540H0"/>
+<use href="#tree" transform="translate(413 329) scale(.85)" color="#1e6955"/>
+<use href="#tree" transform="translate(470 316) scale(.52)" color="#335f46"/>
+<path fill="#a8bc63" d="M0 342Q240 292 540 341V540H0"/>
+<path fill="#275a49" d="M341 345q-2-49 55-45 44-56 92-5 22-30 52-16v77"/>
+<path fill="#b95235" d="M330 188h23v65h-23z"/><path fill="#8c402d" d="M325 181h33v11h-33z"/>
+<path fill="#efb477" d="M254 248h132v98H254z"/>
+<path fill="#fff4de" d="M141 257l68-78 69 78v89H141z"/>
+<path fill="#d75c38" d="M203 179h124l72 85H275z"/>
+<path fill="url(#tiles)" d="M203 179h124l72 85H275z"/>
+<path fill="none" stroke="#943c29" stroke-width="9" d="M130 266l77-87 71 85h120"/>
+<path fill="#22584d" d="M182 346v-47a23 23 0 0 1 46 0v47M298 283h29v38h-29zM343 283h29v38h-29z"/>
+<circle cx="205" cy="240" r="14" fill="#276556"/>
+<path stroke="#ffdfac" stroke-width="3" d="M205 225v30m-15-15h30m92 43v38m45-38v38m-59-18h29m16 0h29"/>
+<circle fill="#ffc959" cx="218" cy="313" r="3"/>
+<use href="#tree" transform="translate(92 331) scale(1.13)" color="#1a5c49"/>
+<path fill="#508258" d="M0 316q25-36 69-9 48-41 74 13 27-11 37 30L0 403"/>
+<path fill="#7cab65" d="M0 356q209 64 540-8v201H0"/>
+<path fill="#ffda9b" d="M182 346q-46 61 76 81T168 540h142q147-93-19-125t-63-69"/>
+<path fill="#34795a" d="M0 402q118 0 221 70Q44 513 30 540H0m540-158Q417 429 328 419q93 39 62 121h150"/>
+<path fill="#194f43" d="M0 422q91-21 103 48 56-38 96 70H0m540-128q-62-10-71 54-78-42-111 74h182"/>
+<use href="#flowers" x="45" y="484"/><use href="#flowers" x="108" y="526"/><use href="#flowers" x="462" y="501"/><use href="#flowers" x="518" y="455"/>
+<path filter="url(#grain)" opacity=".15" d="M0 0h540v540H0z"/>
+</svg>

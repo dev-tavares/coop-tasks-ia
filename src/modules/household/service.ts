@@ -63,3 +63,11 @@ export async function acceptHouseholdInvite(client: SupabaseClient, inviteToken:
   }
   return data
 }
+
+export async function getMemberNames(client: SupabaseClient): Promise<Record<string, string>> {
+  const { data, error } = await client.rpc('household_display_names')
+  if (error) return {}
+  const names: Record<string, string> = {}
+  for (const member of data ?? []) names[member.user_id] = member.display_name
+  return names
+}
