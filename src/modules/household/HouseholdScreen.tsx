@@ -1,40 +1,15 @@
-import { useCallback, useEffect, useState } from 'react'
-import { useAuth } from '../authentication'
+import { useState } from 'react'
 import { getSupabaseClient } from '../shared'
-import { acceptHouseholdInvite, createHousehold, createHouseholdInvite, getMyHousehold, type Household } from './service'
+import { acceptHouseholdInvite, createHousehold, createHouseholdInvite, type Household } from './service'
 
-type Props = { onHouseholdChange?: (household: Household | null) => void }
+type Props = { household: Household | null; refresh: () => Promise<void> }
 
-export function HouseholdScreen({ onHouseholdChange }: Props) {
-  const { user } = useAuth()
-  const [household, setHousehold] = useState<Household | null>(null)
+export function HouseholdScreen({ household, refresh }: Props) {
   const [pendingInvite, setPendingInvite] = useState(() => new URLSearchParams(window.location.search).get('invite') ?? '')
   const [inviteUrl, setInviteUrl] = useState('')
-  const [loading, setLoading] = useState(true)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
-
-  const refresh = useCallback(async () => {
-    if (!user) return
-    const result = await getMyHousehold(getSupabaseClient(), user.id)
-    setHousehold(result)
-    onHouseholdChange?.(result)
-  }, [user, onHouseholdChange])
-
-  useEffect(() => {
-    let active = true
-    if (!user) return
-    getMyHousehold(getSupabaseClient(), user.id)
-      .then((result) => { if (active) { setHousehold(result); onHouseholdChange?.(result) } })
-      .catch((reason: unknown) => {
-        if (!active) return
-        onHouseholdChange?.(null)
-        setError(reason instanceof Error ? reason.message : 'Não foi possível carregar o espaço.')
-      })
-      .finally(() => { if (active) setLoading(false) })
-    return () => { active = false }
-  }, [user, onHouseholdChange])
 
   async function run(action: () => Promise<void>) {
     setBusy(true)
@@ -83,7 +58,6 @@ export function HouseholdScreen({ onHouseholdChange }: Props) {
     })
   }
 
-  if (loading) return <section className="profile-card">Carregando espaço…</section>
 
   return (
     <section className="household" aria-label="Compartilhamento">

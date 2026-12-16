@@ -31,8 +31,12 @@ function TaskItem({ task, busy, toggle, options, names, userId }: Omit<ListProps
 }
 
 export function TaskList({ tasks, ...props }: ListProps) {
-  const pending = tasks.filter(task => !task.completed_at)
-  const done = tasks.filter(task => task.completed_at)
+  const pending: Task[] = []
+  const done: Task[] = []
+  for (const task of tasks) {
+    if (task.completed_at) done.push(task)
+    else pending.push(task)
+  }
   return <>
     <section className="group" aria-label="A fazer">
       <h2>A fazer</h2>

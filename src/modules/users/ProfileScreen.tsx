@@ -3,8 +3,8 @@ import { useAuth } from '../authentication'
 import { getSupabaseClient, Icon } from '../shared'
 import { getInitials, getMyProfile, saveMyProfile, type UserProfile } from './service'
 
-export function ProfileScreen() {
-  const { user } = useAuth()
+export function ProfileScreen({ onSaved }: { onSaved?: (name: string) => void }) {
+  const userId = useAuth().user?.id
   const [profile, setProfile] = useState<UserProfile | null>(null)
   const [name, setName] = useState('')
   const [loading, setLoading] = useState(true)
@@ -15,8 +15,8 @@ export function ProfileScreen() {
   useEffect(() => {
     let active = true
     try {
-      if (!user) throw new Error('Entre na sua conta para acessar o perfil.')
-      getMyProfile(getSupabaseClient(), user.id).then((result) => {
+      if (!userId) throw new Error('Entre na sua conta para acessar o perfil.')
+      getMyProfile(getSupabaseClient(), userId).then((result) => {
         if (!active) return
         setProfile(result)
         setName(result?.display_name ?? '')
@@ -28,7 +28,7 @@ export function ProfileScreen() {
       setLoading(false)
     }
     return () => { active = false }
-  }, [user])
+  }, [userId])
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -36,10 +36,11 @@ export function ProfileScreen() {
     setError('')
     setSaved(false)
     try {
-      if (!user) throw new Error('Entre na sua conta para editar o perfil.')
-      const result = await saveMyProfile(getSupabaseClient(), user.id, { display_name: name })
+      if (!userId) throw new Error('Entre na sua conta para editar o perfil.')
+      const result = await saveMyProfile(getSupabaseClient(), userId, { display_name: name })
       setProfile(result)
       setName(result.display_name)
+      onSaved?.(result.display_name)
       setSaved(true)
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : 'Não foi possível salvar o perfil.')

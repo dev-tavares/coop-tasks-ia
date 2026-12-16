@@ -1,5 +1,5 @@
 import './App.css'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { AuthProvider, AuthenticationScreen, useAuth } from './modules/authentication'
 import { getMyProfile } from './modules/users'
 import { HouseholdScreen, getMyHousehold, getMemberNames, type Household } from './modules/household'
@@ -25,32 +25,43 @@ function Workspace({ userId, fallback }: { userId: string; fallback: string }) {
   const [error, setError] = useState(false)
   const client = getSupabaseClient()
 
+  const request = useRef(0)
   const load = useCallback(async () => {
+    const id = ++request.current
     setError(false)
     try {
-      const result = await getMyHousehold(client, userId)
-      setSpace(result)
-      const profiles = result ? await getMemberNames(client) : {}
+      const household = getMyHousehold(client, userId).then(result => {
+        if (id === request.current) setSpace(result)
+        return result
+      })
+      const [result, memberNames] = await Promise.all([household, getMemberNames(client)])
+      if (id !== request.current) return
+      const profiles: Record<string, string> = result ? memberNames : {}
       if (!profiles[userId]) {
         const own = await getMyProfile(client, userId)
         profiles[userId] = own?.display_name || fallback
       }
-      setNames(profiles)
-    } catch { setError(true) }
+      if (id === request.current) setNames(profiles)
+    } catch {
+      if (id === request.current) setError(true)
+    }
   }, [client, userId, fallback])
 
   useEffect(() => {
     void load()
     window.addEventListener('focus', load)
-    return () => window.removeEventListener('focus', load)
-  }, [load])
-
-  const joined = useCallback((result: Household | null) => {
-    if (result) {
-      setSpace(result)
-      void load()
+    return () => {
+      request.current++
+      window.removeEventListener('focus', load)
     }
   }, [load])
+
+  function updateName(name: string) {
+    // Ignore profile reads started before the save.
+    request.current++
+    setNames(previous => ({ ...previous, [userId]: name }))
+    if (space === undefined || error) void load()
+  }
 
   const partner = space?.members.find(member => member.user_id !== userId)
   return <main className="app-shell">
@@ -60,8 +71,9 @@ function Workspace({ userId, fallback }: { userId: string; fallback: string }) {
       : space === null ? <section className="onboarding">
         <CoupleMascot completed={0} total={0} percent={0} />
         <h1>Nosso espaço</h1>
-        <HouseholdScreen onHouseholdChange={joined} />
+        <HouseholdScreen household={null} refresh={load} />
       </section> : !error && <p className="loading-state">Carregando seu espaço…</p>}
-    {settings && <Settings hasSpace={Boolean(space)} close={() => { setSettings(false); void load() }} />}
+    {settings && <Settings space={space} refresh={load} close={() => setSettings(false)}
+      onNameSaved={updateName} />}
   </main>
 }
