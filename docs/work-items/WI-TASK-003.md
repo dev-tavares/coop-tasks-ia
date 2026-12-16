@@ -11,4 +11,4 @@
 - **Testes necessários:** conclusão/reabertura; progresso vazio e preenchido; isolamento; concorrência.
 - **Status:** DONE.
 - **Resultado:** conclusão/reabertura transacionais com autoria e instante do servidor; primeira autoria preservada; progresso derivado; mudanças publicadas no Supabase Realtime.
-- **Validação:** build, lint, testes locais e implantação de tabela/RPC/RLS/publicação conferidos. Concorrência e entrega com duas sessões ficam na etapa 09.
+- Entrega entre dispositivos e progresso confirmados pelo casal. Concorrência segue em WI-INTEGRATION-001.

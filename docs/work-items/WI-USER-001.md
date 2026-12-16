@@ -11,4 +11,4 @@
 - **Status:** DONE.
 - **Validação local:** `npm run build`, `npm run lint` e `npm test -- --run` aprovados (15 testes na suíte atual).
 - **Validação remota:** tabela `public.user_profiles` existe; RLS está ativa; políticas SELECT/INSERT/UPDATE restringem `user_id` a `auth.uid()`; `anon` não tem SELECT e `authenticated` tem SELECT/INSERT/UPDATE.
-- **Validação final entre contas:** planejada na etapa 09 em `WI-INTEGRATION-001`; requer OAuth ativo e duas sessões autenticadas.
+- Isolamento entre contas ainda requer tentativa de leitura e escrita cruzada em WI-INTEGRATION-001.

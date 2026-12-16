@@ -10,4 +10,5 @@
 - **Testes necessários:** integração ponta a ponta com duas contas e verificação de limpeza dos dados de teste.
 - **Status:** IN_PROGRESS.
 - A primeira conta salvou o perfil, criou o espaço e concluiu uma tarefa. O usuário confirmou a persistência após recarregar. O banco confirmou vínculo de proprietário, autoria da criação e da conclusão e horário de conclusão.
-- Próximo passo — aceitar o convite com outra conta e conferir a sincronização entre as duas sessões.
+- O casal confirmou convite e sincronização de tarefas e progresso em produção. A consulta ao Supabase confirmou convite aceito e espaço com dois membros.
+- Restam os cenários de isolamento, concorrência e recuperação descritos em [pendências](../pendencias.md).

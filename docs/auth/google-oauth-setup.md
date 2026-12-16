@@ -15,6 +15,6 @@ Não coloque o Client Secret do Google ou uma chave `sb_secret_...` no frontend,
 
 ## Estado atual
 
-O Google está habilitado no Supabase e no ambiente local. A autorização redireciona para o Google. Falta validar o retorno, a sessão e o logout conforme [WI-AUTH-001](../work-items/WI-AUTH-001.md).
+O login Google e o convite funcionaram em [produção](https://coop-tasks-ia.vercel.app/). Use essa origem como Site URL e origem JavaScript. Confira os retornos permitidos com e sem convite. Para as validações restantes, veja [WI-AUTH-001](../work-items/WI-AUTH-001.md).
 
 Referências: [Login Google no Supabase](https://supabase.com/docs/guides/auth/social-sign-in/auth-google) e [URLs de redirecionamento](https://supabase.com/docs/guides/auth/redirect-urls).

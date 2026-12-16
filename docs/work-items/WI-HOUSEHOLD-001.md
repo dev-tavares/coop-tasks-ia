@@ -13,4 +13,4 @@
 - **Resultado local:** serviço, interface, migração transacional e RLS implementados.
 - **Validação local:** `npm run build`, `npm run lint`, `npm test -- --run` e `npm run check:architecture` aprovados (15 testes na suíte atual).
 - **Validação remota:** migração aplicada; as três tabelas existem com RLS ativa; RPCs de criação, convite e aceitação executáveis por `authenticated`, sem execução por `anon`.
-- **Validação final ponta a ponta:** planejada para etapa 09 em `WI-INTEGRATION-001`; requer duas sessões autenticadas.
+- Convite aceito e dois membros confirmados. Concorrência e isolamento seguem em WI-INTEGRATION-001.

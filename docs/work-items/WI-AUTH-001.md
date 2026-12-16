@@ -13,4 +13,4 @@
 - O Vite carregou `VITE_GOOGLE_OAUTH_ENABLED=true`. Os três testes isolados de autenticação passaram.
 - O Supabase confirmou `external.google=true` e respondeu à autorização com HTTP 302 para o Google e o callback deste projeto.
 - **Validação local:** `npm run build`, `npm run lint` e `npm test -- src/modules/authentication/service.test.ts`.
-- O usuário confirmou acesso após recarregar. O Supabase registrou uma identidade Google com nome, e-mail e sessão. Falta confirmar logout, novo login e retorno com convite.
+- Acesso Google, persistência após recarregar e aceitação de convite em produção confirmados. Falta observar logout, repetição segura e novo login.

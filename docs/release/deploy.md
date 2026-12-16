@@ -2,7 +2,9 @@
 
 ## Estado
 
-O app é uma SPA estática gerada pelo Vite. Build local é validado por `npm run build`; saída em `dist/`. Preparação técnica concluída. Nenhum provedor de hospedagem ou domínio está ligado ao repositório, então a publicação operacional ainda não foi feita.
+[Produção na Vercel](https://coop-tasks-ia.vercel.app/) · [Versão inicial](v0.1.0.md)
+
+Use a origem de produção para gerar convites. Links emitidos no Codespace podem exigir login no GitHub.
 
 ## Configuração necessária
 
@@ -23,8 +25,6 @@ O app é uma SPA estática gerada pelo Vite. Build local é validado por `npm ru
 - Confirmar isolamento por Household e pelo usuário de perfil.
 - Guardar domínio, redirects, origem de deploy e procedimento de rollback no ambiente operacional do projeto.
 
-## Bloqueios atuais
+## Reversão
 
-- Google ativo no Supabase. Validar o retorno na origem publicada.
-- Falta domínio ou serviço de hospedagem conectado para publicar `dist/`.
-- A integração ainda precisa de duas sessões reais.
+Na Vercel, abra Deployments e localize a última implantação de produção funcional. Use a opção de rollback quando disponível. Como alternativa, reverta o commit problemático em uma nova alteração, valide e publique pela main. Confirme o domínio público, login e leitura de tarefas. A reversão do frontend não desfaz migrações do Supabase. Confira a compatibilidade do banco antes de voltar a versão.

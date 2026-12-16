@@ -12,8 +12,8 @@ Gerenciar o ambiente que compartilha tarefas e determinar quais identidades pode
 
 **Critérios:**
 - [ ] Usuário não autenticado não cria ambiente.
-- [ ] O criador torna-se membro do ambiente criado.
-- [ ] Restrições de quantidade de ambientes e membros são explícitas antes da implementação.
+- [x] O criador torna-se membro do ambiente criado.
+- [x] Restrições de quantidade de ambientes e membros são explícitas antes da implementação.
 - [ ] Falha não deixa ambiente parcialmente criado.
 
 **Cenários:** criação válida; usuário sem sessão; falha de persistência.
@@ -25,7 +25,7 @@ Gerenciar o ambiente que compartilha tarefas e determinar quais identidades pode
 **Critérios:**
 - [ ] Somente membro autorizado emite convite.
 - [ ] Convite inválido, expirado ou já utilizado não cria associação.
-- [ ] Aceitação associa a identidade correta ao ambiente correto.
+- [x] Aceitação associa a identidade correta ao ambiente correto.
 - [ ] Uso simultâneo do mesmo convite não cria associações duplicadas.
 
 **Cenários:** convite válido; inválido; expirado; repetido; corrida de aceitação.
@@ -35,7 +35,7 @@ Gerenciar o ambiente que compartilha tarefas e determinar quais identidades pode
 **Entrada:** identidade e ambiente. **Saída:** permitido ou negado.
 
 **Critérios:**
-- [ ] Membro ativo recebe autorização conforme política definida.
+- [x] Membro ativo recebe autorização conforme política definida.
 - [ ] Não membro não acessa dados do ambiente.
 - [ ] A decisão é consistente para todos os consumidores.
 

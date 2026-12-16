@@ -1,6 +1,8 @@
 # Coop Tasks
 
-Checklist compartilhado para casais. Cada pessoa pode consultar e atualizar tarefas pelo celular.
+Checklist compartilhado para casais. [Abrir o Coop Tasks](https://coop-tasks-ia.vercel.app/).
+
+[Versão v0.1.0](docs/release/v0.1.0.md) · [Pendências](docs/pendencias.md)
 
 ## Requisitos
 
@@ -26,5 +28,5 @@ Para desenvolvimento local, copie `.env.example` para `.env` e preencha a URL e 
 - `npm run preview` serve localmente a versão compilada.
 
 Consulte [AGENTS.md](AGENTS.md) para arquitetura, regras de contribuição e documentação por módulo.
-Veja o [diagnóstico e passo a passo para finalizar o Coop Tasks](docs/pendencias.md).
-Consulte [preparação para publicação](docs/release/deploy.md) para configuração e validações antes do deploy.
+
+Consulte o [guia de publicação e reversão](docs/release/deploy.md).
