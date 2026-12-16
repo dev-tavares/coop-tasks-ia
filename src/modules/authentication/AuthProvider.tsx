@@ -7,6 +7,7 @@ type AuthContextValue = {
   user: User | null
   loading: boolean
   configured: boolean
+  googleOAuthEnabled: boolean
   signInWithGoogle: () => Promise<void>
   signOut: () => Promise<void>
 }
@@ -19,6 +20,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [client] = useState(() => {
     try { return getSupabaseClient() } catch { return null }
   })
+  const googleOAuthEnabled = Boolean(client) && import.meta.env.VITE_GOOGLE_OAUTH_ENABLED === 'true'
 
   useEffect(() => {
     if (!client) {
@@ -47,8 +49,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     user: session?.user ?? null,
     loading,
     configured: Boolean(client),
+    googleOAuthEnabled,
     signInWithGoogle: async () => {
       if (!client) throw new Error('Configure o Supabase para habilitar sua conta.')
+      if (!googleOAuthEnabled) throw new Error('O login Google ainda não está habilitado neste ambiente.')
       const redirect = new URL('/', window.location.origin)
       const invite = new URLSearchParams(window.location.search).get('invite')
       if (invite) redirect.searchParams.set('invite', invite)
@@ -58,7 +62,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (!client) return
       await signOut(client)
     },
-  }), [client, loading, session])
+  }), [client, googleOAuthEnabled, loading, session])
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }

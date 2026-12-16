@@ -3,7 +3,9 @@ import { useAuth } from '../authentication'
 import { getSupabaseClient } from '../shared'
 import { acceptHouseholdInvite, createHousehold, createHouseholdInvite, getMyHousehold, type Household } from './service'
 
-export function HouseholdScreen() {
+type Props = { onHouseholdChange?: (household: Household | null) => void }
+
+export function HouseholdScreen({ onHouseholdChange }: Props) {
   const { user } = useAuth()
   const [household, setHousehold] = useState<Household | null>(null)
   const [pendingInvite, setPendingInvite] = useState(() => new URLSearchParams(window.location.search).get('invite') ?? '')
@@ -17,17 +19,18 @@ export function HouseholdScreen() {
     if (!user) return
     const result = await getMyHousehold(getSupabaseClient(), user.id)
     setHousehold(result)
-  }, [user])
+    onHouseholdChange?.(result)
+  }, [user, onHouseholdChange])
 
   useEffect(() => {
     let active = true
     if (!user) return
     getMyHousehold(getSupabaseClient(), user.id)
-      .then((result) => { if (active) setHousehold(result) })
+      .then((result) => { if (active) { setHousehold(result); onHouseholdChange?.(result) } })
       .catch((reason: unknown) => { if (active) setError(reason instanceof Error ? reason.message : 'Não foi possível carregar o espaço.') })
       .finally(() => { if (active) setLoading(false) })
     return () => { active = false }
-  }, [user])
+  }, [user, onHouseholdChange])
 
   async function run(action: () => Promise<void>) {
     setBusy(true)

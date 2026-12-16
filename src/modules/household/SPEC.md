@@ -44,3 +44,7 @@ Gerenciar o ambiente que compartilha tarefas e determinar quais identidades pode
 ## Dependências, estados e erros
 
 Dependências: Authentication para identidade e Shared para Supabase. O Household aceita até duas pessoas; a conta pode participar de um ambiente por vez. Qualquer membro pode criar convite de uso único com validade de sete dias. Estados do convite: emitido, aceito ou expirado. Remoção de membro fica fora do escopo. RLS limita a consulta a membros e funções transacionais aplicam criação e aceitação com proteção contra concorrência. Erros distinguem não autenticado, não autorizado, convite inválido/expirado, ambiente cheio e conta já associada. Aplicar a migração `20261214000100_create_households.sql` antes do uso remoto.
+
+## Validação
+
+Testes isolados: `npm test -- src/modules/household/service.test.ts`. Duas contas, autorização negada e concorrência real: `docs/work-items/WI-INTEGRATION-001.md`.

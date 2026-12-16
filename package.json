@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint src",
+    "check:architecture": "node scripts/check-module-boundaries.mjs",
     "preview": "vite preview",
     "test": "vitest run"
   },

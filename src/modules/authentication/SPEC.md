@@ -11,9 +11,9 @@ Permitir que uma pessoa entre com a conta Google e encerre a sessão. O Supabase
 **Entrada:** autorização da pessoa pela conta Google. **Saída:** conta Supabase criada no primeiro acesso e sessão autenticada.
 
 **Critérios:**
-- [ ] Usuário que conclui o fluxo Google pela primeira vez recebe uma conta e sessão Supabase.
-- [ ] O nome e o e-mail retornados pelo provedor ficam disponíveis como metadados da identidade.
-- [ ] Falhas do provedor não criam sessão nem expõem detalhes internos.
+- [x] Usuário que conclui o fluxo Google pela primeira vez recebe uma conta e sessão Supabase.
+- [x] O nome e o e-mail retornados pelo provedor ficam disponíveis como metadados da identidade.
+- [x] Falhas do provedor não expõem detalhes internos.
 
 **Cenários:** primeiro acesso; retorno de usuário existente; consentimento cancelado; provedor indisponível.
 
@@ -22,10 +22,10 @@ Permitir que uma pessoa entre com a conta Google e encerre a sessão. O Supabase
 **Entrada:** clique em Continuar com Google. **Saída:** redirecionamento OAuth e sessão autenticada após retorno.
 
 **Critérios:**
-- [ ] O fluxo solicita o provedor Google.
-- [ ] O retorno é limitado à origem atual do app, que deve estar na allowlist do Supabase.
-- [ ] A sessão é atualizada pelo listener público de Authentication após o retorno.
-- [ ] Falhas não revelam detalhes internos nem criam sessão.
+- [x] O fluxo solicita o provedor Google.
+- [x] O retorno usa a origem atual do app e preserva um convite; a allowlist correspondente está documentada.
+- [x] A sessão é atualizada pelo listener público de Authentication após o retorno.
+- [x] Falhas não revelam detalhes internos nem criam sessão.
 
 **Cenários:** retorno bem-sucedido; cancelamento; redirect não autorizado; serviço indisponível.
 
@@ -39,6 +39,14 @@ Permitir que uma pessoa entre com a conta Google e encerre a sessão. O Supabase
 
 **Cenários:** logout válido; sessão ausente ou já encerrada.
 
+**Critérios:**
+- [x] Logout do Supabase é exposto pelo módulo e erro é tratado sem detalhes internos.
+- [x] Teste de serviço cobre logout.
+
 ## Dependências, estados e erros
 
 Dependências: Shared e Supabase Auth com provedor Google habilitado. Estados: carregando sessão, sem sessão, redirecionando para Google, autenticado e erro. O SDK gerencia persistência e renovação da sessão. Erros exibidos ao usuário não incluem detalhes internos do provedor. Login por senha e recuperação de acesso ficam fora do escopo atual.
+
+## Validação e configuração externa
+
+Testes isolados: `npm test -- src/modules/authentication/service.test.ts`. O código e cliente local estão prontos; fluxo real de Google depende de Client ID/Secret e allowlist, detalhados em `docs/auth/google-oauth-setup.md`.

@@ -2,82 +2,90 @@
 
 ## Objetivo e limites
 
-Gerenciar tarefas compartilhadas, sua conclusão e o progresso diário. Household decide autorização. Realtime entrega mudanças aos clientes, mas não é fonte da regra nem do estado da tarefa.
+Gerenciar tarefas compartilhadas, conclusão, autoria e progresso diário. Household é a fonte de autorização; o banco aplica essa regra por RLS. Realtime só invalida consultas e transporta estado de conexão.
 
 ## Requisitos
 
 ### TASK-001 — Criar tarefa
 
-**Entrada:** ambiente, identidade autenticada e dados da tarefa. **Saída:** tarefa criada.
+**Entrada:** Household, identidade autenticada, título e data local. **Saída:** tarefa persistida.
 
 **Critérios:**
-- [ ] Usuário autenticado e autorizado no ambiente.
-- [ ] Dados obrigatórios são validados.
-- [ ] Criador e ambiente ficam associados no servidor.
-- [ ] Usuário sem acesso não cria tarefa no ambiente.
+- [x] Título é obrigatório, aparado e limitado a 120 caracteres.
+- [x] Data deve ser um dia válido no formato `YYYY-MM-DD`.
+- [x] O criador é a identidade autenticada e o banco valida pertencimento ao Household.
+- [x] Usuários anônimos e não membros não criam tarefas.
 
-**Cenários:** criação válida; entrada inválida; sem sessão; não membro.
+**Cenários:** criação válida; título vazio/longuíssimo; data inválida; sem sessão; não membro.
 
 ### TASK-002 — Editar e excluir tarefa
 
-**Entrada:** identificador da tarefa, identidade e alteração ou comando de exclusão. **Saída:** estado atualizado.
+**Entrada:** tarefa, identidade e campos permitidos ou exclusão. **Saída:** tarefa atualizada ou removida.
 
 **Critérios:**
-- [ ] Tarefa inexistente retorna erro identificável.
-- [ ] Apenas membro autorizado do ambiente pode alterar ou excluir.
-- [ ] Entrada inválida não persiste alteração parcial.
-- [ ] Exclusão segue política definida antes de implementação.
+- [x] Título e data podem ser editados por membro do Household.
+- [x] Campos de autoria e conclusão não podem ser alterados pela edição comum.
+- [x] Exclusão é definitiva, limitada a membros, e não altera tarefas de outro ambiente.
+- [x] Entrada inválida não é persistida; inexistência ou falta de acesso retorna erro amigável.
 
-**Cenários:** edição válida; tarefa inexistente; não membro; concorrência; exclusão conforme política.
+**Cenários:** edição válida/inválida; não membro; inexistente; exclusão permitida/negada.
 
 ### TASK-003 — Consultar tarefas por data
 
-**Entrada:** ambiente autorizado e data/período. **Saída:** tarefas correspondentes.
+**Entrada:** Household autorizado e data de calendário local. **Saída:** tarefas ordenadas por criação.
 
 **Critérios:**
-- [ ] Resultado contém apenas tarefas do ambiente autorizado.
-- [ ] Limites de data e fuso horário têm comportamento documentado.
-- [ ] Ambiente sem tarefas retorna coleção vazia.
+- [x] A consulta filtra pelo Household e data, com RLS limitando resultados a membros.
+- [x] Data usa `YYYY-MM-DD` e não sofre conversão de fuso UTC.
+- [x] Dia vazio retorna coleção vazia.
 
-**Cenários:** dia com tarefas; dia vazio; não membro; limites de data.
+**Cenários:** dia com tarefas; dia vazio; data inválida; acesso negado.
 
 ### TASK-004 — Concluir tarefa
 
 **Entrada:** tarefa e identidade autenticada. **Saída:** tarefa concluída.
 
 **Critérios:**
-- [ ] A tarefa existe e usuário pertence ao ambiente.
-- [ ] Estado passa a concluído.
-- [ ] Identificador de quem concluiu e instante são registrados pelo servidor.
-- [ ] Operações simultâneas não substituem indevidamente a autoria da primeira conclusão.
-- [ ] Progresso diário reflete a conclusão.
-- [ ] Mudança fica disponível para publicação em tempo real pelo contrato acordado.
+- [x] A tarefa existe e o usuário pertence ao Household.
+- [x] Estado passa a concluído e o servidor registra usuário e instante.
+- [x] Conclusões repetidas são idempotentes e preservam a autoria da primeira.
+- [x] Bloqueio de linha serializa chamadas concorrentes.
+- [x] Progresso reflete a mudança na próxima consulta.
+- [x] A atualização é publicada aos assinantes autorizados.
 
-**Cenários:** conclusão válida; tarefa inexistente; não membro; repetição; duas conclusões simultâneas.
+**Cenários:** conclusão válida; inexistente; não membro; repetida; duas conclusões simultâneas.
 
 ### TASK-005 — Reabrir tarefa
 
 **Entrada:** tarefa concluída e identidade autorizada. **Saída:** tarefa pendente.
 
 **Critérios:**
-- [ ] Apenas membro autorizado pode reabrir.
-- [ ] Estado de conclusão e autoria anterior seguem política documentada.
-- [ ] Progresso diário é recalculado.
+- [x] Apenas membro pode reabrir.
+- [x] Reabertura limpa instante e autoria de conclusão; repetir a operação é seguro.
+- [x] Progresso reflete a mudança na próxima consulta.
 
 **Cenários:** reabertura válida; tarefa pendente; não membro; concorrência.
 
 ### TASK-006 — Calcular progresso diário
 
-**Entrada:** conjunto autorizado de tarefas e período. **Saída:** totais e proporção definidos.
+**Entrada:** tarefas da data autorizada. **Saída:** quantidade concluída, total e porcentagem inteira.
 
 **Critérios:**
-- [ ] Numerador e denominador são definidos na regra do produto.
-- [ ] Tarefas de outro ambiente não entram no cálculo.
-- [ ] Conclusão ou reabertura atualiza o resultado.
-- [ ] Dia sem tarefas tem resultado definido.
+- [x] Progresso é `concluídas / total`, arredondado para porcentagem inteira.
+- [x] Tarefas de outro Household não entram no cálculo.
+- [x] Conclusão e reabertura alteram o resultado após atualizar a consulta.
+- [x] Dia sem tarefas resulta em 0 de 0 e 0%.
 
-**Cenários:** nenhuma tarefa; todas pendentes; todas concluídas; alteração de estado; isolamento.
+**Cenários:** zero tarefas; todas pendentes; todas concluídas; parcial; isolamento.
 
 ## Dependências, estados e erros
 
-Dependências planejadas: Authentication, Household e Shared. Estados mínimos: pendente e concluída. Campos, recorrência, fuso, exclusão e definição matemática do progresso precisam de decisão. Erros distinguem validação, inexistência, autenticação, autorização e conflito concorrente.
+Authentication fornece o usuário atual. Household é a fonte da regra de associação, aplicada no banco pelo helper privado `private.is_household_member`; Tasks não importa arquivos internos dele. Shared fornece o cliente Supabase. Realtime é consumido apenas pela interface pública de assinatura. Estados são pendente (`completed_at` nulo) e concluída (`completed_at` preenchido). Reabertura limpa autoria. Erros de validação, autenticação, autorização, inexistência e indisponibilidade são apresentados sem detalhes internos.
+
+## Decisões
+
+Sem recorrência; cada registro é uma tarefa de uma data local. Exclusão definitiva. O progresso não é persistido. Ver [ADR-005](../../../docs/decisions/ADR-005-tarefas-e-tempo-real.md).
+
+## Validação
+
+Testes isolados: `npm test -- src/modules/tasks/service.test.ts`. Testes comportamentais autenticados, concorrência real e isolamento entre duas contas: `docs/work-items/WI-INTEGRATION-001.md`.

@@ -1,10 +1,10 @@
 # Realtime — instruções para agentes
 
-- **Responsabilidade:** conexão, recebimento de eventos, sincronização, reconexão e recuperação.
-- **Arquivos:** `SPEC.md`; interface pública no `index` ou equivalente.
-- **Dependências permitidas:** Shared e contratos públicos dos módulos produtores/consumidores.
-- **Interface pública:** assinar eventos tipados, acompanhar conexão e solicitar recuperação conforme contrato.
-- **Regras:** eventos não substituem validação de autorização nem persistência da fonte de verdade.
-- **Limites:** não contém regra de tarefa ou Household.
-- **Testes:** framework ainda não configurado; ao adotá-lo, cobrir desconexão, reconexão, duplicidade e recuperação.
-- **Relacionado:** [mapa de módulos](../../../docs/architecture/modules.md).
+- **Responsabilidade:** assinar mudanças Postgres, expor conexão e remover assinaturas.
+- **Arquivos:** `service.ts`, `index.ts`, `service.test.ts` e `SPEC.md`.
+- **Dependências autorizadas:** Shared (cliente Supabase); módulos de domínio chamam a interface pública deste módulo.
+- **Interface pública:** `subscribeToTableChanges` recebe canal/tabela/filtro e callbacks; `mapRealtimeStatus` mapeia o estado do SDK.
+- **Regras:** evento é invalidação, não estado da verdade; consumidor recarrega via consulta RLS depois de entrar ou reconectar.
+- **Limitações:** não contém regras de Tasks ou Household, não guarda estado de negócio e não promete entrega exactly-once.
+- **Testes isolados:** `npm test -- src/modules/realtime/service.test.ts`.
+- **Documentação relacionada:** [mapa de módulos](../../../docs/architecture/modules.md), [ADR-005](../../../docs/decisions/ADR-005-tarefas-e-tempo-real.md), [validação ponta a ponta](../../../docs/work-items/WI-INTEGRATION-001.md).

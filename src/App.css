@@ -42,7 +42,8 @@
 .accept-link-button { display: block; margin: 12px 0 0 auto; }
 .invite-share { margin-top: 8px; }
 .invite-share .text-button { margin-top: 10px; }
-.welcome { width: min(100%, 610px); margin: auto; padding: 88px 0 110px; }
+.welcome { width: min(100%, 920px); margin: auto; padding: 88px 0 110px; }
+.welcome.auth-layout { width: min(100%, 610px); }
 .eyebrow { color: #6c816c; font-size: 11px; font-weight: 700; letter-spacing: .13em; display: flex; align-items: center; gap: 9px; }
 .eyebrow span { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #dc9b69; }
 h1 { margin: 24px 0 17px; color: #252b25; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(46px, 8vw, 78px); line-height: 1.04; font-weight: 400; letter-spacing: -.055em; }
@@ -54,6 +55,50 @@ h1 em { color: #66806a; font-weight: 400; }
 .setup-card strong { color: #353a33; font-size: 14px; font-weight: 650; margin-bottom: 5px; }
 .setup-card div:nth-child(2) span { color: #85877f; font-size: 12px; line-height: 1.5; }
 .status-dot { width: 7px; height: 7px; margin-left: auto; flex: 0 0 7px; border-radius: 50%; background: #d89c6d; }
+.account-cards-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 40px; align-items: start; }
+.account-cards-grid .profile-card { margin-top: 0; height: 100%; }
+.account-cards-grid .household-card { margin: 0; }
+.tasks-card { margin-top: 18px; padding: 25px; border: 1px solid #e6e5dc; border-radius: 14px; background: rgba(255,255,255,.78); box-shadow: 0 8px 30px rgba(49,56,43,.035); }
+.tasks-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.tasks-kicker { margin: 0 0 7px; color: #82927b; font-size: 10px; font-weight: 750; letter-spacing: .15em; }
+.tasks-heading h2 { margin: 0; color: #31372f; font: 600 20px Georgia, serif; letter-spacing: -.025em; }
+.sync-state { display: inline-flex; align-items: center; gap: 7px; color: #777b70; font-size: 11px; white-space: nowrap; }
+.sync-state i { width: 7px; height: 7px; border-radius: 50%; background: #d2a46f; }
+.sync-state.connected i { background: #6b9871; }
+.sync-state.disconnected i { background: #c27668; }
+.task-date-row { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 25px 0 20px; }
+.date-step { width: 35px; height: 35px; border: 1px solid #e5e6de; border-radius: 50%; background: #fff; color: #53745a; font-size: 23px; line-height: 1; cursor: pointer; }
+.task-date-row label { display: flex; align-items: center; gap: 10px; color: #353a33; font-size: 13px; font-weight: 700; }
+.task-date-row input { border: 1px solid #e5e6de; border-radius: 7px; background: #fff; color: #72766e; padding: 7px 9px; font: inherit; font-size: 12px; }
+.today-button { font-size: 12px; }
+.progress-summary { padding: 15px 0 19px; border-top: 1px solid #efefe9; }
+.progress-copy { display: flex; align-items: baseline; gap: 3px; color: #85877f; font-size: 12px; }
+.progress-copy strong { color: #3d5942; font-size: 20px; }
+.progress-copy strong span { color: #9a9d94; font-size: 14px; }
+.progress-copy b { margin-left: auto; color: #66806a; font-size: 12px; }
+.progress-track { height: 6px; overflow: hidden; margin-top: 10px; border-radius: 9px; background: #edf0e9; }
+.progress-track span { display: block; height: 100%; border-radius: inherit; background: #79947b; transition: width .2s ease; }
+.task-create { display: flex; gap: 9px; }
+.task-create input, .task-edit input { min-width: 0; height: 43px; flex: 1; border: 1px solid #dedfd6; border-radius: 8px; padding: 0 12px; color: #252b25; font: inherit; font-size: 13px; outline: none; }
+.task-create input:focus, .task-edit input:focus { border-color: #789079; box-shadow: 0 0 0 3px rgba(120,144,121,.13); }
+.task-create button, .task-edit button { border: 0; border-radius: 8px; padding: 0 16px; background: #53745a; color: white; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+.task-create button:disabled, .task-edit button:disabled { opacity: .5; cursor: not-allowed; }
+.task-list, .completed-list { margin-top: 17px; }
+.task-row { min-height: 54px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #f0f0eb; }
+.task-check { width: 20px; height: 20px; flex: 0 0 20px; border: 1.5px solid #bfc8bb; border-radius: 50%; background: white; color: white; cursor: pointer; }
+.task-check.checked { display: grid; place-items: center; border-color: #78947a; background: #78947a; font-size: 12px; }
+.task-title { min-width: 0; flex: 1; overflow-wrap: anywhere; color: #41463f; font-size: 13px; }
+.task-actions { display: flex; gap: 10px; }
+.task-actions button, .task-edit button[type="button"] { padding: 4px; border: 0; background: none; color: #81867b; font: inherit; font-size: 11px; cursor: pointer; }
+.task-actions button:hover, .task-edit button[type="button"]:hover { color: #a34d43; }
+.task-edit { display: flex; flex: 1; gap: 7px; }
+.task-edit button { padding: 0 10px; }
+.completed-list h3 { margin: 22px 0 4px; color: #82877c; font-size: 11px; font-weight: 700; }
+.completed-task .task-title { color: #96998f; text-decoration: line-through; }
+.completion-credit { color: #899187; font-size: 10px; white-space: nowrap; }
+.tasks-empty { margin: 20px 0 5px; color: #8b8e85; text-align: center; font-size: 12px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
 footer { min-height: 64px; border-top: 1px solid #e8e6df; color: #96978e; display: flex; align-items: center; justify-content: space-between; font-size: 12px; }
 footer span { color: #82927b; font-size: 18px; }
-@media (max-width: 540px) { .app-shell { padding: 0 24px; } .topbar { height: 72px; } .welcome { padding: 66px 0 82px; } .welcome > p { font-size: 15px; } .setup-card { margin-top: 34px; padding: 16px; } .setup-card div:nth-child(2) span { max-width: 225px; } .auth-card { padding: 18px; } .account-actions { gap: 10px; } .account-actions .stage-label { max-width: 150px; overflow: hidden; text-overflow: ellipsis; } }
+@media (max-width: 700px) { .account-cards-grid { grid-template-columns: 1fr; gap: 0; } .account-cards-grid .profile-card { margin-bottom: 16px; } .tasks-card { padding: 19px; } .task-date-row { gap: 8px; } .task-date-row label { gap: 5px; font-size: 12px; } .task-date-row input { max-width: 145px; padding: 7px 5px; } .task-actions { gap: 4px; } .completion-credit { max-width: 90px; white-space: normal; text-align: right; } }
+@media (max-width: 540px) { .app-shell { padding: 0 24px; } .topbar { height: 72px; } .welcome { padding: 66px 0 82px; } .welcome > p { font-size: 15px; } .setup-card { margin-top: 34px; padding: 16px; } .setup-card div:nth-child(2) span { max-width: 225px; } .auth-card { padding: 18px; } .account-actions { gap: 10px; } .account-actions .stage-label { max-width: 150px; overflow: hidden; text-overflow: ellipsis; } .tasks-heading h2 { font-size: 18px; } .task-actions button { font-size: 10px; } .task-create button { padding: 0 12px; } }

@@ -2,7 +2,8 @@ import './App.css'
 import { useState } from 'react'
 import { AuthProvider, AuthenticationScreen, useAuth } from './modules/authentication'
 import { ProfileScreen } from './modules/users'
-import { HouseholdScreen } from './modules/household'
+import { HouseholdScreen, type Household } from './modules/household'
+import { TasksScreen } from './modules/tasks'
 
 function App() {
   return <AuthProvider><AppContent /></AuthProvider>
@@ -11,6 +12,7 @@ function App() {
 function AppContent() {
   const { user, loading, signOut } = useAuth()
   const [signOutError, setSignOutError] = useState('')
+  const [household, setHousehold] = useState<Household | null>()
 
   if (loading) return <main className="app-shell loading-state">Carregando sua sessão…</main>
   if (!user) return <AuthenticationScreen />
@@ -34,19 +36,14 @@ function AppContent() {
       </header>
       <section className="welcome" aria-labelledby="welcome-title">
         <div className="eyebrow"><span /> UM PASSO DE CADA VEZ</div>
-        <h1 id="welcome-title">Olá,<br /><em>estamos juntos.</em></h1>
-        <p>Sua conta está pronta. Em breve, você poderá compartilhar as tarefas da casa.</p>
+        <h1 id="welcome-title">Olá,<br /><em>vamos dividir o dia.</em></h1>
+        <p>Um passo de cada vez, no ritmo de vocês.</p>
         {signOutError && <p className="form-message error" role="alert">{signOutError}</p>}
-        <div className="setup-card">
-          <div className="setup-icon" aria-hidden="true">✳</div>
-          <div>
-            <strong>Próximo passo: criar seu espaço</strong>
-            <span>A área compartilhada chega na próxima etapa.</span>
-          </div>
-          <span className="status-dot" aria-label="Etapa inicial" />
+        <div className="account-cards-grid">
+          <ProfileScreen />
+          <HouseholdScreen onHouseholdChange={setHousehold} />
         </div>
-        <ProfileScreen />
-        <HouseholdScreen />
+        {household && <TasksScreen householdId={household.id} userId={user.id} />}
       </section>
       <footer>Feito para dividir o cotidiano<span>✳</span></footer>
     </main>

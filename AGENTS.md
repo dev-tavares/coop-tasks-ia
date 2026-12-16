@@ -34,7 +34,7 @@ Especificações funcionais devem ficar em `src/modules/<modulo>/SPEC.md`. Instr
 - Avalie consumidores antes de alterar um contrato público.
 - Mantenha regras de domínio no módulo responsável. `Shared` não decide políticas de negócio.
 - Adicione verificações automatizadas de dependências se a stack escolhida oferecer uma opção simples e útil.
-- Não presuma detalhes ainda não especificados, como limite de membros por ambiente, formato e validade de convites, fuso horário das tarefas ou política de exclusão. Registre como decisão ou questão de produto antes de codificar comportamento que dependa disso.
+- Para comportamentos ainda ausentes de `SPEC.md`/ADR, não invente regra de produto: registre decisão ou questão antes de codificar. Decisões iniciais de Household e Tasks estão nos ADRs 004 e 005.
 
 ## Como localizar e implementar uma tarefa
 
@@ -60,7 +60,7 @@ Itens pequenos de desenvolvimento ficam em `docs/work-items/WI-<DOMÍNIO>-<NÚME
 
 Planeje testes unitários ou de serviço isolados por módulo, testes de integração entre contratos e testes dos fluxos principais. Inclua validações de isolamento de dados entre ambientes compartilhados e alterações simultâneas nas operações afetadas. Não exija subir a aplicação inteira se o teste isolado cobrir o comportamento.
 
-Comandos disponíveis: `npm install`, `npm run dev`, `npm run build`, `npm run lint` e `npm run preview`. Ainda não há framework de testes automatizados configurado.
+Comandos disponíveis: `npm install`, `npm run dev`, `npm run build`, `npm run lint`, `npm test`, `npm run check:architecture` e `npm run preview`. Vitest permite executar um módulo por caminho, por exemplo `npm test -- src/modules/tasks/service.test.ts`.
 
 ## Documentação e decisões
 
@@ -89,8 +89,9 @@ Cada etapa deve ter critérios de conclusão registrados antes de ser considerad
 ## Estado atual e decisões pendentes
 
 - O README descreve o produto como checklist de tarefas para casais com atualização compartilhada.
-- Stack aprovada e scaffold inicial implementado. Configure `.env` com base em `.env.example` ao conectar um projeto Supabase.
-- Migrações SQL do Supabase ficam em `supabase/migrations/`; confira políticas RLS antes de qualquer migração que exponha dados.
+- Stack aprovada e aplicação funcional implementada. `.env.example` documenta variáveis; `.env` local nunca deve ser commitado.
+- Migrações SQL do Supabase ficam em `supabase/migrations/`; confira RLS, grants, RPCs e publicação Realtime após migrações. RPCs `SECURITY DEFINER` intencionais e warnings esperados estão documentados em ADR-006.
 - A recuperação de acesso está fora do escopo até aprovação explícita.
 - A direção é monólito modular. O scaffold usa React + TypeScript + Vite e separa código por módulos em `src/modules/`.
-- Antes de implementar funcionalidades, detalhar requisitos com critérios de aceitação, incluindo autorização por ambiente, registro de autoria e comportamento de concorrência quando aplicável.
+- Regras iniciais de tarefas e Realtime estão em `docs/decisions/ADR-005-tarefas-e-tempo-real.md` e `src/modules/tasks/SPEC.md`.
+- OAuth requer credenciais de cliente fornecidas pelo Google Cloud; nunca guarde o Client Secret no frontend.

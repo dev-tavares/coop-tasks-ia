@@ -10,5 +10,7 @@
 - **Critérios de aceitação:** login com Google; redirects autorizados; logout e mensagens de falha; segredo protegido.
 - **Testes necessários:** início OAuth, erro do provedor e logout.
 - **Status:** IN_PROGRESS.
-- **Resultado local:** fluxo OAuth Google implementado. Configuração nos painéis externos ainda pendente.
-- **Validação local:** `npm run build`, `npm run lint` e `npm run test -- src/modules/authentication/service.test.ts`.
+- O Vite carregou `VITE_GOOGLE_OAUTH_ENABLED=true`. Os três testes isolados de autenticação passaram.
+- O Supabase confirmou `external.google=true` e respondeu à autorização com HTTP 302 para o Google e o callback deste projeto.
+- **Validação local:** `npm run build`, `npm run lint` e `npm test -- src/modules/authentication/service.test.ts`.
+- O usuário confirmou acesso após recarregar. O Supabase registrou uma identidade Google com nome, e-mail e sessão. Falta confirmar logout, novo login e retorno com convite.

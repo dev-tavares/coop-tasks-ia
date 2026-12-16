@@ -1,6 +1,6 @@
 # ADR-001 — Monólito modular por domínio
 
-- **Status:** Aceita como direção arquitetural. Stack pendente.
+- **Status:** Aceita. Stack detalhada e aprovada no ADR-002.
 - **Contexto:** Coop Tasks é um checklist compartilhado para casais e precisa evoluir com manutenção simples e contexto de leitura pequeno para agentes.
 - **Problema:** Separar responsabilidades sem introduzir infraestrutura e custo operacional desnecessários.
 - **Alternativas consideradas:** Monólito organizado por domínio; aplicação sem fronteiras explícitas; serviços distribuídos.
