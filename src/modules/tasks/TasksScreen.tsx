@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useEffectEvent, useRef, useState } from 'react'
 import { Icon, getSupabaseClient } from '../shared'
 import { subscribeToTableChanges } from '../realtime'
 import { calculateTaskProgress, createTask, deleteTask, getLocalTaskDate, listTasks, updateTask, completeTask, reopenTask, type Task } from './service'
@@ -37,15 +37,20 @@ export function TasksScreen({ householdId, userId, names }: Props) {
     }
   }, [client, householdId, taskDate])
 
+  const onTasksChanged = useEffectEvent(() => { void refresh() })
+
   useEffect(() => {
     void refresh()
-    const unsubscribe = subscribeToTableChanges(client, {
-      channelName: `household-tasks:${householdId}:${taskDate}`,
+    return () => { request.current++ }
+  }, [refresh])
+
+  useEffect(() => {
+    return subscribeToTableChanges(client, {
+      channelName: `household-tasks:${householdId}`,
       tableName: 'tasks',
       filter: `household_id=eq.${householdId}`,
-    }, { onChange: refresh, onConnectionChange: setConnection })
-    return () => { request.current++; unsubscribe() }
-  }, [client, householdId, taskDate, refresh])
+    }, { onChange: onTasksChanged, onConnectionChange: setConnection })
+  }, [client, householdId])
 
   function selectDay(day: string) {
     if (taskDate === day) return
