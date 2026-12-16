@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { acceptHouseholdInvite, createHousehold, createHouseholdInvite, extractInviteToken } from './service'
+import { acceptHouseholdInvite, createHousehold, createHouseholdInvite, extractInviteToken, getMemberNames } from './service'
 
 function fakeClient(rpc: ReturnType<typeof vi.fn>) {
   return { rpc } as unknown as SupabaseClient
@@ -31,5 +31,18 @@ describe('household service', () => {
     const rpc = vi.fn()
     await expect(acceptHouseholdInvite(fakeClient(rpc), 'bad-token')).rejects.toThrow('Este convite não parece válido.')
     expect(rpc).not.toHaveBeenCalled()
+  })
+})
+
+describe('getMemberNames', () => {
+  it('requests names without accepting caller-provided household IDs', async () => {
+    const rpc = vi.fn().mockResolvedValue({ data: [{ user_id: 'a', display_name: 'Ana' }] })
+    await expect(getMemberNames(fakeClient(rpc))).resolves.toEqual({ a: 'Ana' })
+    expect(rpc).toHaveBeenCalledWith('household_display_names')
+  })
+
+  it('keeps tasks accessible when names are unavailable', async () => {
+    const rpc = vi.fn().mockResolvedValue({ error: new Error('Offline') })
+    await expect(getMemberNames(fakeClient(rpc))).resolves.toEqual({})
   })
 })

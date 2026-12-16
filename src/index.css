@@ -1,3 +1,65 @@
-:root { font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #252b25; background: #f8f8f4; font-synthesis: none; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-optical-sizing: auto; font-weight: 400; }
-* { box-sizing: border-box; }
-body { margin: 0; min-width: 320px; min-height: 100vh; }
+@font-face {
+  font-family: Nunito;
+  src: url('@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2') format('woff2');
+  font-weight: 200 1000;
+  font-display: swap;
+}
+@font-face {
+  font-family: Fraunces;
+  src: url('@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --background: #fcfaf4;
+  --surface: #fffefa;
+  --primary: #25452d;
+  --primary-light: #a8bc96;
+  --secondary: #f8d2b8;
+  --accent: #e88f79;
+  --text: #263d2b;
+  --text-muted: #687568;
+  --border: #e5dfd3;
+  --soft: #eef0e3;
+  --danger: #933e31;
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 20px;
+  --s6: 24px;
+  --s8: 32px;
+  --gutter: clamp(16px, 4vw, 24px);
+  --radius: 16px;
+  --max: 540px;
+  --serif: Fraunces, Georgia, serif;
+  --motion: 220ms ease;
+  font: 550 16px/1.45 Nunito, system-ui, sans-serif;
+  color: var(--text);
+  background: var(--background);
+}
+* { box-sizing: border-box }
+body,h1,h2,p,ul { margin: 0 }
+body:has(dialog[open]) { overflow: hidden }
+h1,h2,.brand { font-family: var(--serif); letter-spacing: -.035em; font-weight: 600; color: var(--primary); line-height: 1.2 }
+h1 { font-size: clamp(32px,8.8vw,36px) }
+h2 { font-size: 22px }
+p { color: var(--text-muted); overflow-wrap: anywhere }
+button,input { font: inherit; color: inherit; min-width: 0; min-height: 44px }
+button { border: 0; padding: 0; background: none; cursor: pointer; font-weight: 750; transition: background var(--motion), transform var(--motion) }
+button:active:not(:disabled) { transform: scale(.97) }
+button:disabled { opacity: .55; cursor: default }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px }
+input { display: block; width: 100%; max-width: 100%; padding: var(--s3); background: var(--surface); border: 1px solid var(--border); border-radius: var(--s3) }
+svg { flex: none; display: block }
+.icon-button { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 50% }
+.primary-button,.google-button { display: flex; align-items: center; justify-content: center; gap: var(--s2); width: 100%; min-height: 54px; border-radius: var(--radius); background: var(--primary); color: white; font-size: 17px }
+@media (hover:hover) {
+  .icon-button:hover, .option:hover { background: var(--soft) }
+  .primary-button:hover, .google-button:hover { background: #365c3e }
+}
+.error,.danger { color: var(--danger) }
+.form-message { font-size: 14px; margin-block: var(--s3) }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important }
+}

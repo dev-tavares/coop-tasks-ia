@@ -78,6 +78,13 @@ Gerenciar tarefas compartilhadas, conclusão, autoria e progresso diário. House
 
 **Cenários:** zero tarefas; todas pendentes; todas concluídas; parcial; isolamento.
 
+### TASK-007 — Operar a lista diária no celular
+
+- Abrir na data local, avançar, voltar, tocar na data e retornar a hoje. A lista e o progresso devem acompanhar a data escolhida.
+- Verificar criação, edição e exclusão confirmada. Abrir ações pelos três pontos em A fazer e pelo nome em Feitas. Sem nome disponível usar Você ou Par.
+- Concluir e reabrir devem mover a tarefa e atualizar total e mascotes. Exibir falhas de conexão e remover o aviso após reconexão.
+- De 320 a 1440 px, verificar primeira tarefa visível, ausência de rolagem horizontal e última tarefa acessível acima de Nova tarefa.
+
 ## Dependências, estados e erros
 
 Authentication fornece o usuário atual. Household é a fonte da regra de associação, aplicada no banco pelo helper privado `private.is_household_member`; Tasks não importa arquivos internos dele. Shared fornece o cliente Supabase. Realtime é consumido apenas pela interface pública de assinatura. Estados são pendente (`completed_at` nulo) e concluída (`completed_at` preenchido). Reabertura limpa autoria. Erros de validação, autenticação, autorização, inexistência e indisponibilidade são apresentados sem detalhes internos.

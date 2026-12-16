@@ -27,7 +27,11 @@ export function HouseholdScreen({ onHouseholdChange }: Props) {
     if (!user) return
     getMyHousehold(getSupabaseClient(), user.id)
       .then((result) => { if (active) { setHousehold(result); onHouseholdChange?.(result) } })
-      .catch((reason: unknown) => { if (active) setError(reason instanceof Error ? reason.message : 'Não foi possível carregar o espaço.') })
+      .catch((reason: unknown) => {
+        if (!active) return
+        onHouseholdChange?.(null)
+        setError(reason instanceof Error ? reason.message : 'Não foi possível carregar o espaço.')
+      })
       .finally(() => { if (active) setLoading(false) })
     return () => { active = false }
   }, [user, onHouseholdChange])
@@ -75,22 +79,15 @@ export function HouseholdScreen({ onHouseholdChange }: Props) {
     if (!inviteUrl) return
     await run(async () => {
       await navigator.clipboard.writeText(inviteUrl)
-      setNotice('Link copiado. Envie para sua pessoa.')
+      setNotice('Link copiado.')
     })
   }
 
   if (loading) return <section className="profile-card">Carregando espaço…</section>
 
   return (
-    <section className="profile-card household-card" aria-labelledby="household-title">
-      <div className="profile-heading">
-        <div className="avatar" aria-hidden="true">⌂</div>
-        <div>
-          <h2 id="household-title">Nosso espaço</h2>
-          <p>Compartilhe as tarefas com uma pessoa.</p>
-        </div>
-      </div>
-
+    <section className="household" aria-label="Compartilhamento">
+      {!household && <p>Crie um espaço para vocês ou aceite um convite.</p>}
       {household ? (
         <>
           <div className="household-members"><strong>{household.members.length} de 2</strong><span>pessoas neste espaço</span></div>
@@ -103,11 +100,21 @@ export function HouseholdScreen({ onHouseholdChange }: Props) {
         </>
       ) : (
         <>
-          {pendingInvite ? (
-            <div className="invite-accept"><p>Você recebeu um convite para compartilhar um espaço.</p><button className="primary-button" type="button" onClick={() => void onAcceptInvite()} disabled={busy}>{busy ? 'Aguarde…' : 'Aceitar convite'}</button></div>
-          ) : (
-            <><p className="household-copy">Crie um espaço ou aceite um convite para compartilhar tarefas.</p><button className="primary-button" type="button" onClick={() => void onCreateHousehold()} disabled={busy}>{busy ? 'Aguarde…' : 'Criar meu espaço'}</button><label htmlFor="invite-token">Já recebeu um convite?</label><input id="invite-token" value={pendingInvite} onChange={(event) => setPendingInvite(event.target.value)} placeholder="Cole o link de convite" /><button className="text-button accept-link-button" type="button" disabled={busy || !pendingInvite} onClick={() => void onAcceptInvite()}>Aceitar convite</button></>
-          )}
+          {!pendingInvite && <button className="primary-button" type="button" onClick={() => void onCreateHousehold()} disabled={busy}>
+            {busy ? 'Aguarde…' : 'Criar meu espaço'}
+          </button>}
+          <label htmlFor="invite-token">Já recebeu um convite?</label>
+          <input id="invite-token" value={pendingInvite} onChange={(event) => setPendingInvite(event.target.value)} placeholder="Cole o link ou código" />
+          {pendingInvite && <div className="invite-actions">
+            <button className="primary-button" type="button" onClick={() => void onAcceptInvite()} disabled={busy}>
+              {busy ? 'Aguarde…' : 'Aceitar convite'}
+            </button>
+            <button className="text-button" disabled={busy} onClick={() => {
+              setPendingInvite('')
+              setError('')
+              window.history.replaceState({}, '', '/')
+            }}>Cancelar</button>
+          </div>}
         </>
       )}
       {error && <p className="form-message error" role="alert">{error}</p>}

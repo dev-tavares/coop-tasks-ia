@@ -36,12 +36,10 @@ Permitir que uma pessoa entre com a conta Google e encerre a sessão. O Supabase
 **Critérios:**
 - [ ] A sessão atual deixa de ser aceita após logout bem-sucedido.
 - [ ] Repetir logout é tratado de modo seguro e previsível.
-
-**Cenários:** logout válido; sessão ausente ou já encerrada.
-
-**Critérios:**
 - [x] Logout do Supabase é exposto pelo módulo e erro é tratado sem detalhes internos.
 - [x] Teste de serviço cobre logout.
+
+**Cenários:** logout válido seguido de novo login (confirmado pelo usuário em produção) e logout com sessão ausente ou já encerrada.
 
 ## Dependências, estados e erros
 

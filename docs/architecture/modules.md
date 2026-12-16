@@ -6,10 +6,12 @@ Este documento registra os limites, contratos e dependências efetivos da aplica
 |---|---|---|---|
 | Authentication | Cadastro, credenciais e sessão | operações de autenticação e consulta de sessão | Shared |
 | Users | Perfil e identidade visual | consultar e atualizar perfil próprio | Authentication, Shared |
-| Household | Ambiente de duas pessoas, convites, membros e autorização | operações de ambiente e consulta de associação | Authentication, Shared |
+| Household | Ambiente de duas pessoas, convites, membros e autorização | operações de ambiente, associação e `getMemberNames` | Authentication, Shared |
 | Tasks | Ciclo de vida e progresso de tarefas | casos de uso, tela e consultas de tarefas | Authentication (identidade), Household (política no banco), Shared, Realtime |
 | Realtime | Transporte de eventos, conexão e recuperação | assinatura genérica de mudanças e estado de conexão | Shared |
-| Shared | Infraestrutura e utilidades sem domínio | configuração, persistência/conexões e erros comuns | bibliotecas externas |
+| Shared | Infraestrutura e utilidades sem domínio | cliente Supabase, marca, ícones, mascotes e diálogos | bibliotecas externas |
+
+`App.tsx` reúne identidade, perfil próprio e membros. Entrega os nomes por ID a `TasksScreen` e ao cabeçalho em `Settings.tsx`. Tokens e fontes locais ficam em `src/index.css`, composição responsiva em `src/App.css`.
 
 ## Regras
 

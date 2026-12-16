@@ -1,0 +1,20 @@
+.mascot { display: block; width: 42%; overflow: visible }
+.bird { color: #60643f; stroke: currentColor; stroke-width: 2; --feathers: color-mix(in srgb, var(--primary-light) 72%, var(--background)) }
+.rosy { color: #766543; --feathers: var(--secondary) }
+.plumage { fill: var(--feathers) }
+.bird, .heart, .wing, .sparkles { transform-box: fill-box; transform-origin: center bottom }
+.bird { animation: breathe 4s ease-in-out infinite }
+.rosy { animation-delay: -.9s }
+.rest .heart { transform: scale(.65) }
+.sleep .bird { animation-duration: 5s }
+.wake .wing, .cheer .wing { animation: flap 2s ease-in-out infinite }
+.together .wing { animation: flap 2.8s ease-in-out infinite }
+.hug .heart { animation: celebrate 600ms ease-out }
+.hug .sparkles { animation: twinkle 700ms ease-out }
+.cheer .bird { animation: hop 1.9s ease-in-out infinite }
+.cheer .rosy { animation-delay: -.45s }
+@keyframes breathe { 50% { transform: scale(1.015,.96) } }
+@keyframes flap { 50% { transform: rotate(12deg) } }
+@keyframes hop { 20% { transform: translateY(-3px) } 40% { transform: translateY(0) } }
+@keyframes celebrate { 0% { transform: scale(.5) } 45% { transform: scale(1.4) translateY(-1px) } }
+@keyframes twinkle { from { opacity: 0; transform: scale(.7) } }
